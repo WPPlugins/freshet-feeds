@@ -23,6 +23,7 @@ class ComposerStaticInit72298a93a7eb4086bc9847fe35a1b892
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'FreshetFeeds\\Admin\\FeedsPage' => __DIR__ . '/../..' . '/src/Admin/FeedsPage.php',
+        'FreshetFeeds\\Admin\\SettingsSection' => __DIR__ . '/../..' . '/src/Admin/SettingsSection.php',
         'FreshetFeeds\\Blocks\\FeedBlock' => __DIR__ . '/../..' . '/src/Blocks/FeedBlock.php',
         'FreshetFeeds\\Cache\\ImageStore' => __DIR__ . '/../..' . '/src/Cache/ImageStore.php',
         'FreshetFeeds\\Cache\\ItemCache' => __DIR__ . '/../..' . '/src/Cache/ItemCache.php',
@@ -36,8 +37,6 @@ class ComposerStaticInit72298a93a7eb4086bc9847fe35a1b892
         'FreshetFeeds\\Item\\ItemAuthor' => __DIR__ . '/../..' . '/src/Item/ItemAuthor.php',
         'FreshetFeeds\\Item\\ItemCollection' => __DIR__ . '/../..' . '/src/Item/ItemCollection.php',
         'FreshetFeeds\\Item\\ItemImage' => __DIR__ . '/../..' . '/src/Item/ItemImage.php',
-        'FreshetFeeds\\License\\LicenseInterface' => __DIR__ . '/../..' . '/src/License/LicenseInterface.php',
-        'FreshetFeeds\\License\\UnlimitedLicense' => __DIR__ . '/../..' . '/src/License/UnlimitedLicense.php',
         'FreshetFeeds\\Plugin' => __DIR__ . '/../..' . '/src/Plugin.php',
         'FreshetFeeds\\Provider\\Bluesky\\BlueskyNormalizer' => __DIR__ . '/../..' . '/src/Provider/Bluesky/BlueskyNormalizer.php',
         'FreshetFeeds\\Provider\\Bluesky\\BlueskyProvider' => __DIR__ . '/../..' . '/src/Provider/Bluesky/BlueskyProvider.php',

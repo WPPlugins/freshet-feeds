@@ -3,7 +3,7 @@
  * Plugin Name:       Freshet Feeds
  * Plugin URI:        https://freshet.studio/docs
  * Description:       Developer-first external feeds (RSS/Atom, YouTube, Bluesky) with a shared item model and theme-overridable templates.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            Freshet Studio
@@ -11,7 +11,6 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       freshet-feeds
- * Domain Path:       /languages
  */
 
 declare(strict_types=0); // Header file must load on old PHP to show the guard notice.
@@ -20,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FRESHET_FEEDS_VERSION', '1.0.1');
+define('FRESHET_FEEDS_VERSION', '1.0.2');
 define('FRESHET_FEEDS_FILE', __FILE__);
 define('FRESHET_FEEDS_DIR', plugin_dir_path(__FILE__));
 define('FRESHET_FEEDS_URL', plugin_dir_url(__FILE__));

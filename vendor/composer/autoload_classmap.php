@@ -8,6 +8,7 @@ $baseDir = dirname($vendorDir);
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
     'FreshetFeeds\\Admin\\FeedsPage' => $baseDir . '/src/Admin/FeedsPage.php',
+    'FreshetFeeds\\Admin\\SettingsSection' => $baseDir . '/src/Admin/SettingsSection.php',
     'FreshetFeeds\\Blocks\\FeedBlock' => $baseDir . '/src/Blocks/FeedBlock.php',
     'FreshetFeeds\\Cache\\ImageStore' => $baseDir . '/src/Cache/ImageStore.php',
     'FreshetFeeds\\Cache\\ItemCache' => $baseDir . '/src/Cache/ItemCache.php',
@@ -21,8 +22,6 @@ return array(
     'FreshetFeeds\\Item\\ItemAuthor' => $baseDir . '/src/Item/ItemAuthor.php',
     'FreshetFeeds\\Item\\ItemCollection' => $baseDir . '/src/Item/ItemCollection.php',
     'FreshetFeeds\\Item\\ItemImage' => $baseDir . '/src/Item/ItemImage.php',
-    'FreshetFeeds\\License\\LicenseInterface' => $baseDir . '/src/License/LicenseInterface.php',
-    'FreshetFeeds\\License\\UnlimitedLicense' => $baseDir . '/src/License/UnlimitedLicense.php',
     'FreshetFeeds\\Plugin' => $baseDir . '/src/Plugin.php',
     'FreshetFeeds\\Provider\\Bluesky\\BlueskyNormalizer' => $baseDir . '/src/Provider/Bluesky/BlueskyNormalizer.php',
     'FreshetFeeds\\Provider\\Bluesky\\BlueskyProvider' => $baseDir . '/src/Provider/Bluesky/BlueskyProvider.php',
