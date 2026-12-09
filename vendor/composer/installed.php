@@ -3,7 +3,7 @@
         'name' => 'freshet-feeds/freshet-feeds',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'ed848cf787808addf193461b5dc99a6681ff82b4',
+        'reference' => 'cd3982321164c64f3a29db879e49ac77ed7bcc6d',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'freshet-feeds/freshet-feeds' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'ed848cf787808addf193461b5dc99a6681ff82b4',
+            'reference' => 'cd3982321164c64f3a29db879e49ac77ed7bcc6d',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

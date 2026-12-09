@@ -1,44 +1,61 @@
 === Freshet Feeds ===
 Contributors: kristoffbertram
-Tags: feed, rss, youtube, bluesky, social-feed
+Tags: bluesky feed, mastodon feed, bluesky, rss feed, youtube feed
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display an RSS feed, a YouTube feed or a Bluesky feed in WordPress through templates your theme owns — no iframes, no third-party JavaScript.
+Displays a Bluesky feed, Mastodon feed, RSS feed or YouTube feed through templates your theme owns. No iframes, no third-party JavaScript.
 
 == Description ==
 
-Freshet Feeds displays external feeds inside WordPress the way developers wish every feed plugin worked: **your theme owns the markup**. No vendor styling panels, no iframes, no third-party JavaScript on your pages.
+Freshet Feeds shows posts from an RSS or Atom feed, a YouTube channel, a Bluesky profile or a Mastodon account on your WordPress site, rendered as your theme's own HTML.
 
-Every provider — RSS/Atom, YouTube channels, Bluesky profiles — normalizes into one item model and renders through one template chain, overridable WooCommerce-style from your theme.
+It does that the way developers wish every feed plugin worked: **your theme owns the markup**. No vendor styling panels, no iframes, no third-party JavaScript on your pages. Every provider normalizes into one item model and renders through one template chain, overridable WooCommerce-style from your theme.
 
 Use it where you would otherwise reach for a feed embed: an RSS feed block on a page, a YouTube channel feed, a social media feed from a Bluesky or Mastodon profile in a block widget area, a podcast feed's episode list. Items are rendered as your own markup, not an embed, and nothing is imported as posts.
 
-**For developers**
+= What it does =
 
-* A loop API: `freshet_feeds( 'my-feed' )` returns normalized item objects; `freshet_feeds_render( 'my-feed' )` runs the full template chain.
-* Template overrides: copy `item.php` into `{your-theme}/freshet-feeds/` and edit. An item hierarchy (`item-{feed-slug}.php` → `item-{provider}.php` → `item.php`) gives per-feed and per-type markup with clean fallbacks.
-* Custom layouts by convention: drop `layout-carousel.php` in your theme, pass `carousel` — no registration.
-* Hooks for everything: providers, template resolution, cache refresh events.
+* Fetches posts from an RSS or Atom feed, a YouTube channel or a Bluesky profile on your server — Mastodon through the RSS feed every account has.
+* Renders them through a **Feed** block or a PHP call, in templates your theme can override.
+* Keeps items and their images on your site, so pages are served from your own cache and visitors' browsers never contact the source.
 
-**Performance & privacy by design**
-
-* Rendering never blocks on a remote API (the only exception is a brand-new feed's very first fetch): items are cached server-side, stale content is served instantly while a background refresh runs.
-* Feed images are stored locally in your uploads dir (some providers serve expiring signed image URLs — hotlinking them breaks).
-* Visitors' browsers never contact the source platforms. Content lives in your DOM: real SEO, no consent baggage.
-
-**Providers**
+= Providers =
 
 * **RSS / Atom** — any feed URL; also covers Mastodon, subreddits, podcasts.
 * **YouTube (channel)** — keyless public channel feed, no API key required.
 * **Bluesky (profile)** — public API, no authentication.
 * **Mock (fixture data)** — bundled sample posts, no credentials and no network calls, for building and styling templates before a live connection exists. Hidden and blocked in `production`.
 
-The plugin is fully functional with unlimited feeds. Full developer documentation: [freshet.studio/docs](https://freshet.studio/docs).
+= For developers =
+
+* A loop API: `freshet_feeds( 'my-feed' )` returns normalized item objects; `freshet_feeds_render( 'my-feed' )` runs the full template chain.
+* Template overrides: copy `item.php` into `{your-theme}/freshet-feeds/` and edit. An item hierarchy (`item-{feed-slug}.php` → `item-{provider}.php` → `item.php`) gives per-feed and per-type markup with clean fallbacks.
+* Custom layouts by convention: drop `layout-carousel.php` in your theme, pass `carousel` — no registration.
+* Hooks for everything: providers, template resolution, cache refresh events.
+
+= Performance and privacy =
+
+* Rendering never blocks on a remote API (the only exception is a brand-new feed's very first fetch): items are cached server-side, stale content is served instantly while a background refresh runs.
+* Feed images are stored locally in your uploads dir (some providers serve expiring signed image URLs — hotlinking them breaks).
+* Visitors' browsers never contact the source platforms. Content lives in your DOM: real SEO, no consent baggage.
+
+= Who it's for =
+
+Theme developers and agencies who want feed content on a site in their own markup and styles, and site owners who want a Bluesky, Mastodon, YouTube or RSS feed on a page without an embed script.
+
+= Works with =
+
+* Block themes and classic themes: the Feed block goes in any page, template or block widget area, and `freshet_feeds_render()` works in any PHP template.
+* Child themes: templates are looked up in the child theme, then the parent theme, then the plugin.
+* WP-CLI: `wp freshet-feeds fetch` and `wp freshet-feeds status`.
+* WordPress 6.5 or later, PHP 8.2 or later.
+
+The plugin is fully functional with unlimited feeds. Full developer documentation: [freshet.studio/docs](https://freshet.studio/docs). Questions and problems: [freshet.studio/support](https://freshet.studio/support?utm_source=plugin&utm_medium=freshet-feeds).
 
 == External services ==
 
@@ -78,7 +95,7 @@ X has no free read API and no RSS. We don't build on scraping. If that changes, 
 
 = How do I change the markup? =
 
-Copy any template from the plugin's `templates/` folder into `{your-theme}/freshet-feeds/` and edit it. See the [template docs](https://freshet.studio/docs/templates).
+Copy any template from the plugin's `templates/` folder into `{your-theme}/freshet-feeds/` and edit it. See the [template docs](https://freshet.studio/docs/feeds-templates).
 
 = Does it slow my site down? =
 
@@ -96,6 +113,14 @@ Yes. The YouTube provider reads the public channel feed, so there is no API key 
 
 Bluesky profiles are a provider of their own: enter the handle and the plugin reads the public API — no authentication. Reposts, replies and pins are left out, and embedded images keep their alt text. Mastodon has no dedicated provider because it does not need one: every Mastodon account exposes an RSS feed at `https://instance/@user.rss`, so use the RSS / Atom provider with that URL. The same goes for subreddits (append `/.rss`) and podcast feeds. Either way the posts render through your templates as a social media feed in your own markup, without the platform's embed script.
 
+= How do I embed a Bluesky feed without Bluesky's embed script? =
+
+Create a feed with the Bluesky provider and the profile's handle, then add the **Feed** block where it should appear. The posts are fetched by your server and rendered as HTML from the plugin's templates, so the page loads no script or iframe from Bluesky and visitors' browsers never contact it.
+
+= Where do I get help? =
+
+Write to the address on [freshet.studio/support](https://freshet.studio/support?utm_source=plugin&utm_medium=freshet-feeds). Support is email, read by the person who wrote the plugin — say which plugin, which version, and what you saw, and a screenshot covers most of that in one go. Questions here in the WordPress.org support forum are read too.
+
 == Screenshots ==
 
 1. An RSS feed rendered on the front end in the theme's own markup: thumbnails, dates, linked titles and excerpts in a grid, with no iframes and no vendor styling.
@@ -104,6 +129,13 @@ Bluesky profiles are a provider of their own: enter the handle and the plugin re
 4. The edit screen for a feed: name, slug, provider, item count, and the field each provider needs, a feed URL for RSS / Atom, a channel ID for YouTube or a handle for Bluesky.
 
 == Changelog ==
+
+= 1.0.3 =
+* The Feeds screen carries the plugin's own mark in the admin menu instead of the generic RSS dashicon, painted in whichever admin colour scheme you use.
+* **Support** in the screen header now opens the support page, which says where to write and what to put in the mail, instead of opening a blank email.
+* Messages on the Feeds screen after a save or refresh now stay on your site instead of travelling in the address bar, so a link someone sends you can no longer put words of their choosing in a Feeds notice.
+* Feeds are fetched through WordPress's safe HTTP API, which refuses private-network and local addresses — also when a feed host redirects there. A feed on a local address now says so on the Feeds screen; developers can allow a host with the `http_request_host_is_external` filter.
+* Layout names are reduced to lowercase letters, numbers, dashes and underscores before a template is looked up, so name custom layouts that way (`layout-carousel.php`, `carousel`).
 
 = 1.0.2 =
 * New **Settings** tab on the Feeds screen with an opt-in to remove all plugin data (feeds, cached items and stored images) when the plugin is uninstalled.
